@@ -10,13 +10,14 @@ Blue Metal Dark:
   # =======================================
   uix-theme: "Blue Metal Dark"
   uix-card-yaml: |
-    "&.type-custom-vertical-stack-in-card": |
-      ha-card > div {
-        --ha-card-background: none;
-      }
     "&.type-custom-mini-media-player": |
       ha-card {
         height: var(--mini-media-player-height);
+      }
+    "&.type-gauge": |
+      ha-card {
+        background: none;
+        box-shadow: none;
       }
     clock-weather-card$: |
       :host .card-header {
@@ -25,13 +26,19 @@ Blue Metal Dark:
       :host clock-weather-card-divider {
         background-color: transparent;
       }
-    hui-grid-card $: &header_shadow |
+    ha-card $: &header_shadow |
       :host .card-header {
         text-shadow: var(--card-header-shadow);
       }
-    ha-card $: *header_shadow
+    hui-grid-card $: *header_shadow
   uix-config-yaml: |
-    ha-config-apps-installed $ supervisor-apps-card-content $: &apps_card_content |
+    cloud-account $ cloud-account-overview $$ ha-list-item-button $: &list_item_button_hover |
+      .base:hover {
+        --ha-row-item-text-color: var(--hover-text) !important;
+        color: var(--hover-text) !important;
+        --secondary-text-color: var(--hover-text) !important;
+      }
+    ha-config-apps-available $ $$ supervisor-apps-card-content $: &apps_card_content |
       :host {
         height: 100%;
         display: flex;
@@ -57,8 +64,7 @@ Blue Metal Dark:
       .footer {
         margin-top: auto;
       }
-    ha-config-apps-available $ $$ supervisor-apps-card-content $: *apps_card_content
-    ha-config-apps-installed $: &apps_card |
+    ha-config-apps-available $ supervisor-apps-repository $: &apps_card |
       ha-card {
         height: var(--apps-card-height);
         display: flex;
@@ -69,16 +75,12 @@ Blue Metal Dark:
         display: flex;
         flex-direction: column;
       }
-    ha-config-apps-available $ supervisor-apps-repository $: *apps_card
-    ha-config-dashboard $$ ha-list-item-button $: &list_item_button_hover |
-      .base:hover {
-        --ha-row-item-text-color: var(--hover-text) !important;
-        color: var(--hover-text) !important;
-        --secondary-text-color: var(--hover-text) !important;
-      }
+    ha-config-apps-installed $ supervisor-apps-card-content $: *apps_card_content
+    ha-config-apps-installed $: *apps_card
     ha-config-connectivity $$ ha-list-item-button $: *list_item_button_hover
+    ha-config-dashboard $$ ha-list-item-button $: *list_item_button_hover
     ha-config-system-navigation $$ ha-list-item-button $: *list_item_button_hover
-    cloud-account $ cloud-account-overview $$ ha-list-item-button $: *list_item_button_hover
+
   # =======================================
   #   Variabelen
   # =======================================
