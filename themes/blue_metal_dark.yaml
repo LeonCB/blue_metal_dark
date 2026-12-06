@@ -32,6 +32,10 @@ Blue Metal Dark:
       }
     hui-grid-card $: *header_shadow
   uix-config-yaml: |
+    cloud-account $ cloud-account-overview $: |
+      ha-card:has(div.thank-you-header) {
+        display: none;
+      }
     cloud-account $ cloud-account-overview $$ ha-list-item-button $: &list_item_button_hover |
       .base:hover {
         --ha-row-item-text-color: var(--hover-text) !important;
